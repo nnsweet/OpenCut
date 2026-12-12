@@ -1,0 +1,155 @@
+{
+	"version": "2.0.0",
+	"options": {
+		"cwd": "${workspaceFolder}",
+		"env": {
+			"NO_COLOR": "1"
+		}
+	},
+	"presentation": {
+		"reveal": "always",
+		"panel": "dedicated",
+		"clear": true
+	},
+	"tasks": [
+		{
+			"label": "desktop: build (debug)",
+			"type": "shell",
+			"command": "cargo",
+			"args": ["build", "--locked", "--package", "opencut-desktop", "--bin", "opencut-desktop"],
+			"group": "build",
+			"problemMatcher": ["$rustc"]
+		},
+		{
+			"label": "desktop: build (release)",
+			"type": "shell",
+			"command": "cargo",
+			"args": ["build", "--locked", "--release", "--package", "opencut-desktop", "--bin", "opencut-desktop"],
+			"options": {
+				"env": {
+					"CARGO_PROFILE_RELEASE_DEBUG": "2"
+				}
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$rustc"]
+		},
+		{
+			"label": "desktop: check",
+			"type": "shell",
+			"command": "cargo",
+			"args": ["check", "--locked", "--package", "opencut-desktop"],
+			"problemMatcher": ["$rustc"]
+		},
+		{
+			"label": "desktop: run (release)",
+			"type": "shell",
+			"command": "cargo",
+			"args": ["run", "--locked", "--release", "--package", "opencut-desktop", "--bin", "opencut-desktop"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/desktop",
+				"env": {
+					"CARGO_PROFILE_RELEASE_DEBUG": "2",
+					"RUST_BACKTRACE": "1"
+				}
+			},
+			"problemMatcher": ["$rustc"]
+		},
+		{
+			"label": "web: install",
+			"type": "shell",
+			"command": "bun",
+			"args": ["install"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/web"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "web: dev",
+			"type": "shell",
+			"command": "bun",
+			"args": ["run", "dev", "--host", "localhost", "--strictPort"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/web"
+			},
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "vite",
+				"fileLocation": ["relative", "${workspaceFolder}/apps/web"],
+				"pattern": {
+					"regexp": "^(.+):(\\d+):(\\d+):\\s+(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"message": 4
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^.*VITE.*$",
+					"endsPattern": "Local:.*http://localhost:5173/"
+				}
+			}
+		},
+		{
+			"label": "web: build",
+			"type": "shell",
+			"command": "bun",
+			"args": ["run", "build"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/web"
+			},
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "api: install",
+			"type": "shell",
+			"command": "bun",
+			"args": ["install"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/api"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "api: dev",
+			"type": "shell",
+			"command": "bun",
+			"args": ["run", "dev", "--ip", "127.0.0.1", "--port", "8787", "--inspector-port", "9230"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/api"
+			},
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "wrangler",
+				"fileLocation": ["relative", "${workspaceFolder}/apps/api"],
+				"pattern": {
+					"regexp": "^(.+):(\\d+):(\\d+):\\s+(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"message": 4
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^.*Starting local server.*$",
+					"endsPattern": "Ready on http://127\\.0\\.0\\.1:8787"
+				}
+			}
+		},
+		{
+			"label": "api: build",
+			"type": "shell",
+			"command": "bun",
+			"args": ["run", "build"],
+			"options": {
+				"cwd": "${workspaceFolder}/apps/api"
+			},
+			"group": "build",
+			"problemMatcher": []
+		}
+	]
+}

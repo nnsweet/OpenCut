@@ -1,0 +1,48 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Desktop: Release (Rust)",
+			"type": "lldb",
+			"request": "launch",
+			"cargo": {
+				"args": ["build", "--locked", "--release", "--package", "opencut-desktop", "--bin", "opencut-desktop"],
+				"cwd": "${workspaceFolder}",
+				"env": {
+					"CARGO_PROFILE_RELEASE_DEBUG": "2"
+				}
+			},
+			"cwd": "${workspaceFolder}/apps/desktop",
+			"args": [],
+			"env": {
+				"RUST_BACKTRACE": "1"
+			},
+			"terminal": "integrated",
+			"sourceLanguages": ["rust"]
+		},
+		{
+			"name": "Web: Debug (Edge)",
+			"type": "msedge",
+			"request": "launch",
+			"url": "http://localhost:5173",
+			"webRoot": "${workspaceFolder}/apps/web",
+			"preLaunchTask": "web: dev",
+			"sourceMaps": true
+		},
+		{
+			"name": "API: Debug (Cloudflare Worker)",
+			"type": "node",
+			"request": "attach",
+			"address": "127.0.0.1",
+			"port": 9230,
+			"cwd": "${workspaceFolder}/apps/api",
+			"preLaunchTask": "api: dev",
+			"resolveSourceMapLocations": null,
+			"attachExistingChildren": false,
+			"autoAttachChildProcesses": false,
+			"sourceMaps": true,
+			"restart": true,
+			"timeout": 30000
+		}
+	]
+}

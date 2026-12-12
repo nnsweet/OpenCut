@@ -61,6 +61,19 @@ moon run api:dev       # localhost:8787
 moon run desktop:dev   # see apps/desktop/README.md
 ```
 
+### VS Code
+
+Open the repository root in VS Code. After installing the recommended **rust-analyzer** and **CodeLLDB** extensions, run `proto use` and restart VS Code so the tools are on its `PATH`. On Windows, Rust also needs the Visual Studio Build Tools C++ workload and Windows SDK.
+
+- **Build**: `Ctrl+Shift+B` builds the desktop app in release mode. Use **Tasks: Run Task** for `desktop: build (debug)`, `desktop: check`, or `desktop: run (release)`.
+- **Debug / run desktop**: select **Desktop: Release (Rust)**, then press `F5` to build and debug, or `Ctrl+F5` to run without debugging. CodeLLDB discovers the Cargo executable, including the Windows `.exe` suffix, automatically. The release build, run, and debug configurations set `CARGO_PROFILE_RELEASE_DEBUG=2` to retain debug symbols with release optimizations; optimized code may skip source lines or optimize away variables.
+- **Debug web**: run the `web: install` task once, then select **Web: Debug (Edge)** and press `F5`. This starts Vite at `http://localhost:5173` and opens Edge for client-side breakpoints.
+- **Debug API**: run the `api: install` task once, then select **API: Debug (Cloudflare Worker)** and press `F5`. Send a request to `http://127.0.0.1:8787/health` to hit a breakpoint. The API inspector uses port `9230` to avoid the web worker's default inspector port `9229`.
+
+The web and API servers run as background tasks. After stopping a debug session, use **Tasks: Terminate Task** to stop those servers. Web and API builds are also available as `web: build` and `api: build`; the API build is Wrangler's local dry run.
+
+The Worker debugger settings follow [Cloudflare's VS Code guide](https://developers.cloudflare.com/workers/observability/dev-tools/breakpoints/).
+
 ## Contributing
 
 We're not set up to take outside contributions yet while the architecture is being designed. If you want to follow along, ask questions, or just hang out, [join the Discord](https://discord.gg/zmR9N35cjK) or [open an issue](https://github.com/opencut-app/opencut/issues).
